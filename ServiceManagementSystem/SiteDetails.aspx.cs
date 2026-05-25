@@ -22,7 +22,7 @@ namespace ServiceManagementSystem
             int siteId = GetQueryInt("siteId");
             if (siteId <= 0)
             {
-                DisablePage("Open site details from Manage Sites, or include a siteId in the URL.");
+                DisablePage("Open a site from the Sites page.");
                 return;
             }
 
@@ -43,14 +43,15 @@ namespace ServiceManagementSystem
                     }
 
                     hfSiteId.Value = site.id.ToString(CultureInfo.InvariantCulture);
-                    litSiteName.Text = site.name;
-                    litSiteSubtitle.Text = "Site details, projects, SLA notes, and PM information.";
+                    litBreadcrumbSite.Text = site.name;
+                    litSiteSubtitle.Text = site.name + " projects, SLA notes, and PM information.";
                     litJurisdiction.Text = site.Jurisdiction != null ? site.Jurisdiction.name : string.Empty;
                     litSiteType.Text = site.SiteType != null ? site.SiteType.name : string.Empty;
                     litSiteOwner.Text = site.SiteOwner != null ? site.SiteOwner.name : string.Empty;
                     litGps.Text = string.IsNullOrWhiteSpace(site.gpsCoordinates) ? "Not provided" : site.gpsCoordinates;
                     lnkAddProject.NavigateUrl = $"~/AddEditSiteProject.aspx?siteId={site.id}";
                     lnkAddProjectInline.NavigateUrl = lnkAddProject.NavigateUrl;
+                    lnkAddProjectEmpty.NavigateUrl = lnkAddProject.NavigateUrl;
 
                     BindProjects(entities, site.id);
                     BindSlaNotes(entities, site.id);
@@ -75,9 +76,7 @@ namespace ServiceManagementSystem
                     Id = p.id,
                     ProjectCode = p.projectCode,
                     ProjectName = p.projectName,
-                    ServiceHandoffDate = p.serviceHandoffDate,
                     WarrantyEndDate = p.warrantyEndDate,
-                    PmInterval = p.pmInterval,
                     ContractCount = p.SiteContracts.Count()
                 })
                 .ToList()
@@ -86,13 +85,13 @@ namespace ServiceManagementSystem
                     p.Id,
                     p.ProjectCode,
                     p.ProjectName,
-                    ServiceHandoffDate = FormatDate(p.ServiceHandoffDate),
                     WarrantyEndDate = FormatDate(p.WarrantyEndDate),
-                    PmInterval = p.PmInterval.HasValue ? p.PmInterval.Value + " months" : string.Empty,
                     p.ContractCount
                 })
                 .ToList();
 
+            pnlNoProjects.Visible = projects.Count == 0;
+            gvProjects.Visible = projects.Count > 0;
             gvProjects.DataSource = projects;
             gvProjects.DataBind();
         }

@@ -227,7 +227,7 @@ namespace ServiceManagementSystem
             }
             else
             {
-                DisablePage("Open this page with a siteId for a new project or a projectId to edit an existing project.");
+                DisablePage("Open Project Details from a site overview.");
                 return;
             }
 
@@ -253,8 +253,12 @@ namespace ServiceManagementSystem
 
                 hfProjectId.Value = project.id.ToString(CultureInfo.InvariantCulture);
                 hfSiteId.Value = project.siteId.ToString(CultureInfo.InvariantCulture);
-                litPageTitle.Text = "Edit Site Project";
-                lblSite.Text = project.Site != null ? $"Site: {project.Site.name}" : $"Site ID: {project.siteId}";
+                string siteName = project.Site != null ? project.Site.name : "Selected site";
+                litPageTitle.Text = "Project Details";
+                litBreadcrumbProject.Text = string.IsNullOrWhiteSpace(project.projectName) ? "Project Details" : project.projectName;
+                lblSite.Text = siteName;
+                lnkBreadcrumbSite.Text = siteName;
+                lnkBreadcrumbSite.NavigateUrl = $"~/SiteDetails.aspx?siteId={project.siteId}";
                 lnkBackToSite.NavigateUrl = $"~/SiteDetails.aspx?siteId={project.siteId}";
 
                 txtProjectCode.Text = project.projectCode;
@@ -293,8 +297,11 @@ namespace ServiceManagementSystem
 
                 hfSiteId.Value = site.id.ToString(CultureInfo.InvariantCulture);
                 hfProjectId.Value = string.Empty;
-                litPageTitle.Text = "Add Site Project";
-                lblSite.Text = $"Site: {site.name}";
+                litPageTitle.Text = "New Project";
+                litBreadcrumbProject.Text = "New Project";
+                lblSite.Text = site.name;
+                lnkBreadcrumbSite.Text = site.name;
+                lnkBreadcrumbSite.NavigateUrl = $"~/SiteDetails.aspx?siteId={site.id}";
                 lnkBackToSite.NavigateUrl = $"~/SiteDetails.aspx?siteId={site.id}";
             }
 

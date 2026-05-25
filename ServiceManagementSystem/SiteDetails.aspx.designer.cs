@@ -13,7 +13,7 @@ namespace ServiceManagementSystem
     {
         protected global::System.Web.UI.WebControls.HiddenField hfSiteId;
 
-        protected global::System.Web.UI.WebControls.Literal litSiteName;
+        protected global::System.Web.UI.WebControls.Literal litBreadcrumbSite;
 
         protected global::System.Web.UI.WebControls.Literal litSiteSubtitle;
 
@@ -32,6 +32,10 @@ namespace ServiceManagementSystem
         protected global::System.Web.UI.WebControls.Literal litGps;
 
         protected global::System.Web.UI.WebControls.HyperLink lnkAddProjectInline;
+
+        protected global::System.Web.UI.WebControls.Panel pnlNoProjects;
+
+        protected global::System.Web.UI.WebControls.HyperLink lnkAddProjectEmpty;
 
         protected global::System.Web.UI.WebControls.GridView gvProjects;
 

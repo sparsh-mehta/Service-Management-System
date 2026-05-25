@@ -1,12 +1,25 @@
-<%@ Page Title="Site Project" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="AddEditSiteProject.aspx.cs" Inherits="ServiceManagementSystem.AddEditSiteProject" %>
+<%@ Page Title="Project Details" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="AddEditSiteProject.aspx.cs" Inherits="ServiceManagementSystem.AddEditSiteProject" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
     <asp:HiddenField ID="hfSiteId" runat="server" />
     <asp:HiddenField ID="hfProjectId" runat="server" />
 
+    <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a runat="server" href="~/Default.aspx">Dashboard</a></li>
+            <li class="breadcrumb-item"><a runat="server" href="~/ManageSites.aspx">Sites</a></li>
+            <li class="breadcrumb-item">
+                <asp:HyperLink ID="lnkBreadcrumbSite" runat="server" Text="Site Overview"></asp:HyperLink>
+            </li>
+            <li class="breadcrumb-item active" aria-current="page">
+                <asp:Literal ID="litBreadcrumbProject" runat="server" Text="Project Details"></asp:Literal>
+            </li>
+        </ol>
+    </nav>
+
     <div class="d-flex justify-content-between align-items-start mb-3">
         <div>
             <h1 class="h3 mb-1">
-                <asp:Literal ID="litPageTitle" runat="server" Text="Site Project"></asp:Literal>
+                <asp:Literal ID="litPageTitle" runat="server" Text="Project Details"></asp:Literal>
             </h1>
             <asp:Label ID="lblSite" runat="server" CssClass="text-muted"></asp:Label>
         </div>
@@ -172,12 +185,12 @@
                         <asp:LinkButton runat="server" CommandName="Cancel" CssClass="btn btn-sm btn-outline-secondary ms-1" Text="Cancel"></asp:LinkButton>
                     </EditItemTemplate>
                     <FooterTemplate>
-                        <asp:LinkButton runat="server" CommandName="AddContract" CssClass="btn btn-sm btn-success" Text="Add"></asp:LinkButton>
+                        <asp:LinkButton runat="server" CommandName="AddContract" CssClass="btn btn-sm btn-success" Text="Add Contract"></asp:LinkButton>
                     </FooterTemplate>
                 </asp:TemplateField>
             </Columns>
             <EmptyDataTemplate>
-                <div class="alert alert-info">No contracts have been added for this project yet.</div>
+                <div class="alert alert-info">No contracts yet.</div>
                 <div class="row g-2 align-items-end">
                     <div class="col-md-2">
                         <label class="form-label" for="txtNewContractStartDate">Start Date</label>
@@ -191,12 +204,12 @@
                         <label class="form-label" for="txtNewSharePointLink">SharePoint Link</label>
                         <asp:TextBox ID="txtNewSharePointLink" runat="server" CssClass="form-control" MaxLength="1000"></asp:TextBox>
                     </div>
-                    <div class="col-md-4">
+                    <div class="col-md-3">
                         <label class="form-label" for="txtNewContractNote">Note</label>
                         <asp:TextBox ID="txtNewContractNote" runat="server" CssClass="form-control"></asp:TextBox>
                     </div>
-                    <div class="col-md-1">
-                        <asp:LinkButton runat="server" CommandName="AddContract" CssClass="btn btn-success w-100" Text="Add"></asp:LinkButton>
+                    <div class="col-md-2">
+                        <asp:LinkButton runat="server" CommandName="AddContract" CssClass="btn btn-success w-100" Text="Add Contract"></asp:LinkButton>
                     </div>
                 </div>
             </EmptyDataTemplate>

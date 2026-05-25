@@ -15,6 +15,10 @@ namespace ServiceManagementSystem
 
         protected global::System.Web.UI.WebControls.HiddenField hfProjectId;
 
+        protected global::System.Web.UI.WebControls.HyperLink lnkBreadcrumbSite;
+
+        protected global::System.Web.UI.WebControls.Literal litBreadcrumbProject;
+
         protected global::System.Web.UI.WebControls.Literal litPageTitle;
 
         protected global::System.Web.UI.WebControls.Label lblSite;
