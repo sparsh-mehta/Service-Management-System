@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "identityapp1": {
+      "connectionInfo": "App registration: FIS-SiteManagementSystem, Tenant: Bestpass, Inc. (bestpass.com - Microsoft Entra ID)",
+      "type": "identityapp.default"
+    }
+  }
+}

@@ -1,0 +1,732 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="ServiceManagementSystemModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Employee">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="email" Type="nvarchar" MaxLength="300" Nullable="false" />
+          <Property Name="firstname" Type="nvarchar" MaxLength="300" Nullable="false" />
+          <Property Name="lastname" Type="nvarchar" MaxLength="300" Nullable="false" />
+          <Property Name="disable" Type="bit" Nullable="false" />
+          <Property Name="roleId" Type="int" Nullable="false" />
+          <Property Name="createdTime" Type="datetime2" Precision="0" />
+        </EntityType>
+        <EntityType Name="Jurisdiction">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="shortname" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Role">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="300" Nullable="false" />
+          <Property Name="description" Type="nvarchar" MaxLength="500" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Site">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="jurisdictionId" Type="int" Nullable="false" />
+          <Property Name="siteTypeId" Type="int" Nullable="false" />
+          <Property Name="siteOwnerId" Type="int" Nullable="false" />
+          <Property Name="createdTime" Type="datetime2" Precision="0" />
+          <Property Name="gpsCoordinates" Type="nvarchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="SiteContract">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="siteProjectId" Type="int" Nullable="false" />
+          <Property Name="contractStartDate" Type="date" />
+          <Property Name="contractEndDate" Type="date" />
+          <Property Name="sharePointLink" Type="nvarchar" MaxLength="1000" />
+          <Property Name="note" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="SiteOwner">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="200" Nullable="false" />
+        </EntityType>
+        <EntityType Name="SitePMEvent">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="siteId" Type="int" Nullable="false" />
+          <Property Name="pmDate" Type="date" />
+          <Property Name="pmCompleted" Type="bit" />
+          <Property Name="reasonPMMissed" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="SitePMSchedule">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="siteId" Type="int" Nullable="false" />
+          <Property Name="firstPMMonth" Type="tinyint" />
+          <Property Name="secondPMMonth" Type="tinyint" />
+          <Property Name="year" Type="smallint" Nullable="false" />
+        </EntityType>
+        <EntityType Name="SiteProjects">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="siteId" Type="int" Nullable="false" />
+          <Property Name="projectCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="projectName" Type="nvarchar" MaxLength="200" />
+          <Property Name="serviceHandoffDate" Type="date" />
+          <Property Name="warrantyDocument" Type="nvarchar" MaxLength="500" />
+          <Property Name="warrantyStartDate" Type="date" />
+          <Property Name="warrantyEndDate" Type="date" />
+          <Property Name="pmInterval" Type="int" />
+          <Property Name="pmSummaryReports" Type="bit" />
+          <Property Name="annualServiceReport" Type="bit" />
+          <Property Name="quarterlySummaryReport" Type="nvarchar" MaxLength="200" />
+          <Property Name="trainingReport" Type="bit" />
+          <Property Name="trainingFrequency" Type="nvarchar" MaxLength="50" />
+          <Property Name="calibrationRequired" Type="bit" />
+          <Property Name="calibrationFrequency" Type="nvarchar" MaxLength="50" />
+          <Property Name="calibrationType" Type="nvarchar" MaxLength="100" />
+          <Property Name="comments" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="SiteSLANotes">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="slaNote" Type="nvarchar(max)" />
+          <Property Name="siteId" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="SiteType">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="200" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_Employee_Role">
+          <End Role="Role" Type="Self.Role" Multiplicity="1" />
+          <End Role="Employee" Type="Self.Employee" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Role">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Employee">
+              <PropertyRef Name="roleId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Site_Jurisdiction">
+          <End Role="Jurisdiction" Type="Self.Jurisdiction" Multiplicity="1" />
+          <End Role="Site" Type="Self.Site" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Jurisdiction">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Site">
+              <PropertyRef Name="jurisdictionId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Site_SiteOwner">
+          <End Role="SiteOwner" Type="Self.SiteOwner" Multiplicity="1" />
+          <End Role="Site" Type="Self.Site" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SiteOwner">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Site">
+              <PropertyRef Name="siteOwnerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Site_SiteType">
+          <End Role="SiteType" Type="Self.SiteType" Multiplicity="1" />
+          <End Role="Site" Type="Self.Site" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SiteType">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Site">
+              <PropertyRef Name="siteTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SiteContract_SiteProjects">
+          <End Role="SiteProjects" Type="Self.SiteProjects" Multiplicity="1" />
+          <End Role="SiteContract" Type="Self.SiteContract" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SiteProjects">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="SiteContract">
+              <PropertyRef Name="siteProjectId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SitePMEvent_Site">
+          <End Role="Site" Type="Self.Site" Multiplicity="1" />
+          <End Role="SitePMEvent" Type="Self.SitePMEvent" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Site">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="SitePMEvent">
+              <PropertyRef Name="siteId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SitePMSchedule_Site">
+          <End Role="Site" Type="Self.Site" Multiplicity="1" />
+          <End Role="SitePMSchedule" Type="Self.SitePMSchedule" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Site">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="SitePMSchedule">
+              <PropertyRef Name="siteId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SiteProjects_Site">
+          <End Role="Site" Type="Self.Site" Multiplicity="1" />
+          <End Role="SiteProjects" Type="Self.SiteProjects" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Site">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="SiteProjects">
+              <PropertyRef Name="siteId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SiteSLANotes_Site">
+          <End Role="Site" Type="Self.Site" Multiplicity="1" />
+          <End Role="SiteSLANotes" Type="Self.SiteSLANotes" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Site">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="SiteSLANotes">
+              <PropertyRef Name="siteId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="ServiceManagementSystemModelStoreContainer">
+          <EntitySet Name="Employee" EntityType="Self.Employee" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Jurisdiction" EntityType="Self.Jurisdiction" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Role" EntityType="Self.Role" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Site" EntityType="Self.Site" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SiteContract" EntityType="Self.SiteContract" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SiteOwner" EntityType="Self.SiteOwner" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SitePMEvent" EntityType="Self.SitePMEvent" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SitePMSchedule" EntityType="Self.SitePMSchedule" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SiteProjects" EntityType="Self.SiteProjects" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SiteSLANotes" EntityType="Self.SiteSLANotes" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SiteType" EntityType="Self.SiteType" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Employee_Role" Association="Self.FK_Employee_Role">
+            <End Role="Role" EntitySet="Role" />
+            <End Role="Employee" EntitySet="Employee" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Site_Jurisdiction" Association="Self.FK_Site_Jurisdiction">
+            <End Role="Jurisdiction" EntitySet="Jurisdiction" />
+            <End Role="Site" EntitySet="Site" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Site_SiteOwner" Association="Self.FK_Site_SiteOwner">
+            <End Role="SiteOwner" EntitySet="SiteOwner" />
+            <End Role="Site" EntitySet="Site" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Site_SiteType" Association="Self.FK_Site_SiteType">
+            <End Role="SiteType" EntitySet="SiteType" />
+            <End Role="Site" EntitySet="Site" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SiteContract_SiteProjects" Association="Self.FK_SiteContract_SiteProjects">
+            <End Role="SiteProjects" EntitySet="SiteProjects" />
+            <End Role="SiteContract" EntitySet="SiteContract" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SitePMEvent_Site" Association="Self.FK_SitePMEvent_Site">
+            <End Role="Site" EntitySet="Site" />
+            <End Role="SitePMEvent" EntitySet="SitePMEvent" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SitePMSchedule_Site" Association="Self.FK_SitePMSchedule_Site">
+            <End Role="Site" EntitySet="Site" />
+            <End Role="SitePMSchedule" EntitySet="SitePMSchedule" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SiteProjects_Site" Association="Self.FK_SiteProjects_Site">
+            <End Role="Site" EntitySet="Site" />
+            <End Role="SiteProjects" EntitySet="SiteProjects" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SiteSLANotes_Site" Association="Self.FK_SiteSLANotes_Site">
+            <End Role="Site" EntitySet="Site" />
+            <End Role="SiteSLANotes" EntitySet="SiteSLANotes" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ServiceManagementSystemModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Jurisdiction">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="shortname" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Sites" Relationship="Self.FK_Site_Jurisdiction" FromRole="Jurisdiction" ToRole="Site" />
+        </EntityType>
+        <EntityType Name="Site">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="jurisdictionId" Type="Int32" Nullable="false" />
+          <Property Name="siteTypeId" Type="Int32" Nullable="false" />
+          <Property Name="siteOwnerId" Type="Int32" Nullable="false" />
+          <Property Name="createdTime" Type="DateTime" Precision="0" />
+          <Property Name="gpsCoordinates" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Jurisdiction" Relationship="Self.FK_Site_Jurisdiction" FromRole="Site" ToRole="Jurisdiction" />
+          <NavigationProperty Name="SiteOwner" Relationship="Self.FK_Site_SiteOwner" FromRole="Site" ToRole="SiteOwner" />
+          <NavigationProperty Name="SiteType" Relationship="Self.FK_Site_SiteType" FromRole="Site" ToRole="SiteType" />
+          <NavigationProperty Name="SitePMEvents" Relationship="Self.FK_SitePMEvent_Site" FromRole="Site" ToRole="SitePMEvent" />
+          <NavigationProperty Name="SitePMSchedules" Relationship="Self.FK_SitePMSchedule_Site" FromRole="Site" ToRole="SitePMSchedule" />
+          <NavigationProperty Name="SiteProjects" Relationship="Self.FK_SiteProjects_Site" FromRole="Site" ToRole="SiteProjects" />
+          <NavigationProperty Name="SiteSLANotes" Relationship="Self.FK_SiteSLANotes_Site" FromRole="Site" ToRole="SiteSLANotes" />
+        </EntityType>
+        <EntityType Name="SiteContract">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="siteProjectId" Type="Int32" Nullable="false" />
+          <Property Name="contractStartDate" Type="DateTime" Precision="0" />
+          <Property Name="contractEndDate" Type="DateTime" Precision="0" />
+          <Property Name="sharePointLink" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="note" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="SiteProject" Relationship="Self.FK_SiteContract_SiteProjects" FromRole="SiteContract" ToRole="SiteProjects" />
+        </EntityType>
+        <EntityType Name="SiteOwner">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Sites" Relationship="Self.FK_Site_SiteOwner" FromRole="SiteOwner" ToRole="Site" />
+        </EntityType>
+        <EntityType Name="SitePMEvent">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="siteId" Type="Int32" Nullable="false" />
+          <Property Name="pmDate" Type="DateTime" Precision="0" />
+          <Property Name="pmCompleted" Type="Boolean" />
+          <Property Name="reasonPMMissed" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Site" Relationship="Self.FK_SitePMEvent_Site" FromRole="SitePMEvent" ToRole="Site" />
+        </EntityType>
+        <EntityType Name="SitePMSchedule">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="siteId" Type="Int32" Nullable="false" />
+          <Property Name="firstPMMonth" Type="Byte" />
+          <Property Name="secondPMMonth" Type="Byte" />
+          <Property Name="year" Type="Int16" Nullable="false" />
+          <NavigationProperty Name="Site" Relationship="Self.FK_SitePMSchedule_Site" FromRole="SitePMSchedule" ToRole="Site" />
+        </EntityType>
+        <EntityType Name="SiteProject">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="siteId" Type="Int32" Nullable="false" />
+          <Property Name="projectCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="projectName" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="serviceHandoffDate" Type="DateTime" Precision="0" />
+          <Property Name="warrantyDocument" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="warrantyStartDate" Type="DateTime" Precision="0" />
+          <Property Name="warrantyEndDate" Type="DateTime" Precision="0" />
+          <Property Name="pmInterval" Type="Int32" />
+          <Property Name="pmSummaryReports" Type="Boolean" />
+          <Property Name="annualServiceReport" Type="Boolean" />
+          <Property Name="quarterlySummaryReport" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="trainingReport" Type="Boolean" />
+          <Property Name="trainingFrequency" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="calibrationRequired" Type="Boolean" />
+          <Property Name="calibrationFrequency" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="calibrationType" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="comments" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Site" Relationship="Self.FK_SiteProjects_Site" FromRole="SiteProjects" ToRole="Site" />
+          <NavigationProperty Name="SiteContracts" Relationship="Self.FK_SiteContract_SiteProjects" FromRole="SiteProjects" ToRole="SiteContract" />
+        </EntityType>
+        <EntityType Name="SiteSLANote">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="slaNote" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="siteId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Site" Relationship="Self.FK_SiteSLANotes_Site" FromRole="SiteSLANotes" ToRole="Site" />
+        </EntityType>
+        <EntityType Name="SiteType">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Sites" Relationship="Self.FK_Site_SiteType" FromRole="SiteType" ToRole="Site" />
+        </EntityType>
+        <Association Name="FK_Site_Jurisdiction">
+          <End Role="Jurisdiction" Type="Self.Jurisdiction" Multiplicity="1" />
+          <End Role="Site" Type="Self.Site" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Jurisdiction">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Site">
+              <PropertyRef Name="jurisdictionId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Site_SiteOwner">
+          <End Role="SiteOwner" Type="Self.SiteOwner" Multiplicity="1" />
+          <End Role="Site" Type="Self.Site" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SiteOwner">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Site">
+              <PropertyRef Name="siteOwnerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Site_SiteType">
+          <End Role="SiteType" Type="Self.SiteType" Multiplicity="1" />
+          <End Role="Site" Type="Self.Site" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SiteType">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Site">
+              <PropertyRef Name="siteTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SitePMEvent_Site">
+          <End Role="Site" Type="Self.Site" Multiplicity="1" />
+          <End Role="SitePMEvent" Type="Self.SitePMEvent" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Site">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="SitePMEvent">
+              <PropertyRef Name="siteId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SitePMSchedule_Site">
+          <End Role="Site" Type="Self.Site" Multiplicity="1" />
+          <End Role="SitePMSchedule" Type="Self.SitePMSchedule" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Site">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="SitePMSchedule">
+              <PropertyRef Name="siteId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SiteProjects_Site">
+          <End Role="Site" Type="Self.Site" Multiplicity="1" />
+          <End Role="SiteProjects" Type="Self.SiteProject" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Site">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="SiteProjects">
+              <PropertyRef Name="siteId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SiteSLANotes_Site">
+          <End Role="Site" Type="Self.Site" Multiplicity="1" />
+          <End Role="SiteSLANotes" Type="Self.SiteSLANote" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Site">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="SiteSLANotes">
+              <PropertyRef Name="siteId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SiteContract_SiteProjects">
+          <End Role="SiteProjects" Type="Self.SiteProject" Multiplicity="1" />
+          <End Role="SiteContract" Type="Self.SiteContract" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SiteProjects">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="SiteContract">
+              <PropertyRef Name="siteProjectId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="ServiceManagementSystemEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Jurisdictions" EntityType="Self.Jurisdiction" />
+          <EntitySet Name="Sites" EntityType="Self.Site" />
+          <EntitySet Name="SiteContracts" EntityType="Self.SiteContract" />
+          <EntitySet Name="SiteOwners" EntityType="Self.SiteOwner" />
+          <EntitySet Name="SitePMEvents" EntityType="Self.SitePMEvent" />
+          <EntitySet Name="SitePMSchedules" EntityType="Self.SitePMSchedule" />
+          <EntitySet Name="SiteProjects" EntityType="Self.SiteProject" />
+          <EntitySet Name="SiteSLANotes" EntityType="Self.SiteSLANote" />
+          <EntitySet Name="SiteTypes" EntityType="Self.SiteType" />
+          <AssociationSet Name="FK_Site_Jurisdiction" Association="Self.FK_Site_Jurisdiction">
+            <End Role="Jurisdiction" EntitySet="Jurisdictions" />
+            <End Role="Site" EntitySet="Sites" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Site_SiteOwner" Association="Self.FK_Site_SiteOwner">
+            <End Role="SiteOwner" EntitySet="SiteOwners" />
+            <End Role="Site" EntitySet="Sites" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Site_SiteType" Association="Self.FK_Site_SiteType">
+            <End Role="SiteType" EntitySet="SiteTypes" />
+            <End Role="Site" EntitySet="Sites" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SitePMEvent_Site" Association="Self.FK_SitePMEvent_Site">
+            <End Role="Site" EntitySet="Sites" />
+            <End Role="SitePMEvent" EntitySet="SitePMEvents" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SitePMSchedule_Site" Association="Self.FK_SitePMSchedule_Site">
+            <End Role="Site" EntitySet="Sites" />
+            <End Role="SitePMSchedule" EntitySet="SitePMSchedules" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SiteProjects_Site" Association="Self.FK_SiteProjects_Site">
+            <End Role="Site" EntitySet="Sites" />
+            <End Role="SiteProjects" EntitySet="SiteProjects" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SiteSLANotes_Site" Association="Self.FK_SiteSLANotes_Site">
+            <End Role="Site" EntitySet="Sites" />
+            <End Role="SiteSLANotes" EntitySet="SiteSLANotes" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SiteContract_SiteProjects" Association="Self.FK_SiteContract_SiteProjects">
+            <End Role="SiteProjects" EntitySet="SiteProjects" />
+            <End Role="SiteContract" EntitySet="SiteContracts" />
+          </AssociationSet>
+          <EntitySet Name="Employees" EntityType="ServiceManagementSystemModel.Employee" />
+          <EntitySet Name="Roles" EntityType="ServiceManagementSystemModel.Role" />
+          <AssociationSet Name="FK_Employee_Role" Association="ServiceManagementSystemModel.FK_Employee_Role">
+            <End Role="Role" EntitySet="Roles" />
+            <End Role="Employee" EntitySet="Employees" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="Employee">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="email" Type="String" Nullable="false" MaxLength="300" FixedLength="false" Unicode="true" />
+          <Property Name="firstname" Type="String" Nullable="false" MaxLength="300" FixedLength="false" Unicode="true" />
+          <Property Name="lastname" Type="String" Nullable="false" MaxLength="300" FixedLength="false" Unicode="true" />
+          <Property Name="disable" Type="Boolean" Nullable="false" />
+          <Property Name="roleId" Type="Int32" Nullable="false" />
+          <Property Name="createdTime" Type="DateTime" Precision="0" />
+          <NavigationProperty Name="Role" Relationship="ServiceManagementSystemModel.FK_Employee_Role" FromRole="Employee" ToRole="Role" />
+        </EntityType>
+        <EntityType Name="Role">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" Nullable="false" MaxLength="300" FixedLength="false" Unicode="true" />
+          <Property Name="description" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Employees" Relationship="ServiceManagementSystemModel.FK_Employee_Role" FromRole="Role" ToRole="Employee" />
+        </EntityType>
+        <Association Name="FK_Employee_Role">
+          <End Type="ServiceManagementSystemModel.Role" Role="Role" Multiplicity="1" />
+          <End Type="ServiceManagementSystemModel.Employee" Role="Employee" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Role">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Employee">
+              <PropertyRef Name="roleId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ServiceManagementSystemModelStoreContainer" CdmEntityContainer="ServiceManagementSystemEntities">
+          <EntitySetMapping Name="Jurisdictions">
+            <EntityTypeMapping TypeName="ServiceManagementSystemModel.Jurisdiction">
+              <MappingFragment StoreEntitySet="Jurisdiction">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="shortname" ColumnName="shortname" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Sites">
+            <EntityTypeMapping TypeName="ServiceManagementSystemModel.Site">
+              <MappingFragment StoreEntitySet="Site">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="jurisdictionId" ColumnName="jurisdictionId" />
+                <ScalarProperty Name="siteTypeId" ColumnName="siteTypeId" />
+                <ScalarProperty Name="siteOwnerId" ColumnName="siteOwnerId" />
+                <ScalarProperty Name="createdTime" ColumnName="createdTime" />
+                <ScalarProperty Name="gpsCoordinates" ColumnName="gpsCoordinates" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SiteContracts">
+            <EntityTypeMapping TypeName="ServiceManagementSystemModel.SiteContract">
+              <MappingFragment StoreEntitySet="SiteContract">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="siteProjectId" ColumnName="siteProjectId" />
+                <ScalarProperty Name="contractStartDate" ColumnName="contractStartDate" />
+                <ScalarProperty Name="contractEndDate" ColumnName="contractEndDate" />
+                <ScalarProperty Name="sharePointLink" ColumnName="sharePointLink" />
+                <ScalarProperty Name="note" ColumnName="note" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SiteOwners">
+            <EntityTypeMapping TypeName="ServiceManagementSystemModel.SiteOwner">
+              <MappingFragment StoreEntitySet="SiteOwner">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SitePMEvents">
+            <EntityTypeMapping TypeName="ServiceManagementSystemModel.SitePMEvent">
+              <MappingFragment StoreEntitySet="SitePMEvent">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="siteId" ColumnName="siteId" />
+                <ScalarProperty Name="pmDate" ColumnName="pmDate" />
+                <ScalarProperty Name="pmCompleted" ColumnName="pmCompleted" />
+                <ScalarProperty Name="reasonPMMissed" ColumnName="reasonPMMissed" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SitePMSchedules">
+            <EntityTypeMapping TypeName="ServiceManagementSystemModel.SitePMSchedule">
+              <MappingFragment StoreEntitySet="SitePMSchedule">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="siteId" ColumnName="siteId" />
+                <ScalarProperty Name="firstPMMonth" ColumnName="firstPMMonth" />
+                <ScalarProperty Name="secondPMMonth" ColumnName="secondPMMonth" />
+                <ScalarProperty Name="year" ColumnName="year" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SiteProjects">
+            <EntityTypeMapping TypeName="ServiceManagementSystemModel.SiteProject">
+              <MappingFragment StoreEntitySet="SiteProjects">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="siteId" ColumnName="siteId" />
+                <ScalarProperty Name="projectCode" ColumnName="projectCode" />
+                <ScalarProperty Name="projectName" ColumnName="projectName" />
+                <ScalarProperty Name="serviceHandoffDate" ColumnName="serviceHandoffDate" />
+                <ScalarProperty Name="warrantyDocument" ColumnName="warrantyDocument" />
+                <ScalarProperty Name="warrantyStartDate" ColumnName="warrantyStartDate" />
+                <ScalarProperty Name="warrantyEndDate" ColumnName="warrantyEndDate" />
+                <ScalarProperty Name="pmInterval" ColumnName="pmInterval" />
+                <ScalarProperty Name="pmSummaryReports" ColumnName="pmSummaryReports" />
+                <ScalarProperty Name="annualServiceReport" ColumnName="annualServiceReport" />
+                <ScalarProperty Name="quarterlySummaryReport" ColumnName="quarterlySummaryReport" />
+                <ScalarProperty Name="trainingReport" ColumnName="trainingReport" />
+                <ScalarProperty Name="trainingFrequency" ColumnName="trainingFrequency" />
+                <ScalarProperty Name="calibrationRequired" ColumnName="calibrationRequired" />
+                <ScalarProperty Name="calibrationFrequency" ColumnName="calibrationFrequency" />
+                <ScalarProperty Name="calibrationType" ColumnName="calibrationType" />
+                <ScalarProperty Name="comments" ColumnName="comments" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SiteSLANotes">
+            <EntityTypeMapping TypeName="ServiceManagementSystemModel.SiteSLANote">
+              <MappingFragment StoreEntitySet="SiteSLANotes">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="slaNote" ColumnName="slaNote" />
+                <ScalarProperty Name="siteId" ColumnName="siteId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SiteTypes">
+            <EntityTypeMapping TypeName="ServiceManagementSystemModel.SiteType">
+              <MappingFragment StoreEntitySet="SiteType">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Employees">
+            <EntityTypeMapping TypeName="ServiceManagementSystemModel.Employee">
+              <MappingFragment StoreEntitySet="Employee">
+                <ScalarProperty Name="createdTime" ColumnName="createdTime" />
+                <ScalarProperty Name="roleId" ColumnName="roleId" />
+                <ScalarProperty Name="disable" ColumnName="disable" />
+                <ScalarProperty Name="lastname" ColumnName="lastname" />
+                <ScalarProperty Name="firstname" ColumnName="firstname" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="id" ColumnName="id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Roles">
+            <EntityTypeMapping TypeName="ServiceManagementSystemModel.Role">
+              <MappingFragment StoreEntitySet="Role">
+                <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="id" ColumnName="id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

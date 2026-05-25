@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="c20f37be50d44d5fbe6f62fe79c498f2" Name="Diagram1" ZoomLevel="97">
+        <EntityTypeShape EntityType="ServiceManagementSystemModel.Jurisdiction" Width="1.5" PointX="0.75" PointY="7.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ServiceManagementSystemModel.Site" Width="1.5" PointX="3" PointY="6.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ServiceManagementSystemModel.SiteContract" Width="1.5" PointX="7.5" PointY="11.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ServiceManagementSystemModel.SiteOwner" Width="1.5" PointX="0.75" PointY="4.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ServiceManagementSystemModel.SitePMEvent" Width="1.5" PointX="4.875" PointY="3.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ServiceManagementSystemModel.SitePMSchedule" Width="1.5" PointX="7.5" PointY="4.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ServiceManagementSystemModel.SiteProject" Width="2" PointX="5.25" PointY="9.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ServiceManagementSystemModel.SiteSLANote" Width="1.5" PointX="5.25" PointY="7.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ServiceManagementSystemModel.SiteType" Width="1.5" PointX="0.75" PointY="10.5" IsExpanded="true" />
+        <AssociationConnector Association="ServiceManagementSystemModel.FK_Site_Jurisdiction" ManuallyRouted="false" />
+        <AssociationConnector Association="ServiceManagementSystemModel.FK_Site_SiteOwner" ManuallyRouted="false" />
+        <AssociationConnector Association="ServiceManagementSystemModel.FK_Site_SiteType" ManuallyRouted="false" />
+        <AssociationConnector Association="ServiceManagementSystemModel.FK_SitePMEvent_Site" ManuallyRouted="false" />
+        <AssociationConnector Association="ServiceManagementSystemModel.FK_SitePMSchedule_Site" ManuallyRouted="false" />
+        <AssociationConnector Association="ServiceManagementSystemModel.FK_SiteProjects_Site" ManuallyRouted="false" />
+        <AssociationConnector Association="ServiceManagementSystemModel.FK_SiteSLANotes_Site" ManuallyRouted="false" />
+        <AssociationConnector Association="ServiceManagementSystemModel.FK_SiteContract_SiteProjects" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="ServiceManagementSystemModel.Employee" Width="1.5" PointX="8.5" PointY="7.125" />
+        <EntityTypeShape EntityType="ServiceManagementSystemModel.Role" Width="1.5" PointX="11" PointY="7.125" />
+        <AssociationConnector Association="ServiceManagementSystemModel.FK_Employee_Role" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

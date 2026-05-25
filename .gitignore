@@ -1,0 +1,37 @@
+# Visual Studio
+.vs/
+ServiceManagementSystem/.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build outputs
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa]ny[Cc][Pp][Uu]/
+
+# NuGet package restore output
+packages/
+*.nupkg
+
+# Logs and temp files
+*.log
+*.tmp
+*.cache
+TestResults/
+
+# Local secrets/config
+ServiceManagementSystem/ConnectionStrings.config
+
+# Local assistant/generated scratch files
+CopilotFiles/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+*.swp
